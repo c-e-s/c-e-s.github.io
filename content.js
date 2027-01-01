@@ -20,38 +20,40 @@ const MUSIC=[
 /* The video site and app. Change its name and address here. The icon is I.tube in os.js. */
 const TV_NAME='CCTube',TV_URL='cctube.ces';
 /* url = the video's YouTube link, by = channel, cat = tab. Only videos with play:true can be watched.
-   The others show "This video is blocked". */
+   The others show "This video is blocked". seen:64 draws the red bar under the picture, 64% watched.
+   TV_BECAUSE is the "Because you watched ..." row: the name to show, then three video links' codes. */
+const TV_BECAUSE={name:'Gyotaku Fish Printing',videos:['ujH1VmhDQQQ','kEubj3c2How','M4bF4mpvIIE']};
 const VIDEOS=[
  {title:"Grand Theft Auto VI Launch Trailer",by:"Rockstar Games",cat:"Gaming",url:'https://www.youtube.com/watch?v=rz1B4B2yBZY'},
  {title:"Grand Theft Auto VI Trailer 2",by:"Rockstar Games",cat:"Gaming",url:'https://www.youtube.com/watch?v=VQRLujxTm3c'},
- {title:"My Octopus Teacher | Official Trailer | Netflix",by:"Netflix",cat:"Nature",url:'https://www.youtube.com/watch?v=3s0LTDhqe5A',play:true},
+ {title:"My Octopus Teacher | Official Trailer | Netflix",by:"Netflix",cat:"Nature",url:'https://www.youtube.com/watch?v=3s0LTDhqe5A',play:true,seen:100},
  {title:"ROSÉ & Bruno Mars - APT. (Official Music Video)",by:"ROSÉ",cat:"Music",url:'https://www.youtube.com/watch?v=ekr2nIex040'},
- {title:"Chikamatsu's First Domestic Masterpiece EXPLAINED・Sonezaki Shinjū (1719)",by:"Kabuki In-Depth",cat:"Art",url:'https://www.youtube.com/watch?v=YG_lShXr8LA',play:true},
+ {title:"Chikamatsu's First Domestic Masterpiece EXPLAINED・Sonezaki Shinjū (1719)",by:"Kabuki In-Depth",cat:"Art",url:'https://www.youtube.com/watch?v=YG_lShXr8LA',play:true,seen:64},
  {title:"$456,000 Squid Game In Real Life!",by:"MrBeast",cat:"Entertainment",url:'https://www.youtube.com/watch?v=0e3GPea1Tyg'},
- {title:"100 Year Forge! The Slow Handmade Process Behind One Japanese Knife",by:"Japanese Food Craftsman",cat:"Craft",url:'https://www.youtube.com/watch?v=McOMs8opatg',play:true},
+ {title:"100 Year Forge! The Slow Handmade Process Behind One Japanese Knife",by:"Japanese Food Craftsman",cat:"Craft",url:'https://www.youtube.com/watch?v=McOMs8opatg',play:true,seen:38},
  {title:"Rick Owens | Fall/Winter 2026/27 | Paris Fashion Week",by:"Fashion Feed",cat:"Fashion",url:'https://www.youtube.com/watch?v=cVUY03BMJMs'},
- {title:"What Descartes actually meant",by:"Philosophy for Everyday Life",cat:"Ideas",url:'https://www.youtube.com/watch?v=kkktP9gp_dk',play:true},
+ {title:"What Descartes actually meant",by:"Philosophy for Everyday Life",cat:"Ideas",url:'https://www.youtube.com/watch?v=kkktP9gp_dk',play:true,seen:82},
  {title:"YOASOBI「アイドル」 Official Music Video",by:"YOASOBI",cat:"Music",url:'https://www.youtube.com/watch?v=ZRtdQ81jPUQ'},
  {title:"Math's Fundamental Flaw",by:"Veritasium",cat:"Ideas",url:'https://www.youtube.com/watch?v=HeQX2HjkcNo'},
- {title:"Gyotaku Fish Printing with Dwight Hwang",by:"Smithsonian's National Museum of Natural History",cat:"Art",url:'https://www.youtube.com/watch?v=ooAj0jnTk4c',play:true},
+ {title:"Gyotaku Fish Printing with Dwight Hwang",by:"Smithsonian's National Museum of Natural History",cat:"Art",url:'https://www.youtube.com/watch?v=ooAj0jnTk4c',play:true,seen:100},
  {title:"The Egg - A Short Story",by:"Kurzgesagt – In a Nutshell",cat:"Ideas",url:'https://www.youtube.com/watch?v=h6fcK_fRYaI'},
  {title:"NewJeans (뉴진스) 'Super Shy' Official MV",by:"HYBE LABELS",cat:"Music",url:'https://www.youtube.com/watch?v=ArmDp-zijuc'},
- {title:"Traditional Japanese Puppetry: Beyond Bunraku (人形浄瑠璃)",by:"Dym Sensei",cat:"Art",url:'https://www.youtube.com/watch?v=wnc7PEQ13aw',play:true},
+ {title:"Traditional Japanese Puppetry: Beyond Bunraku (人形浄瑠璃)",by:"Dym Sensei",cat:"Art",url:'https://www.youtube.com/watch?v=wnc7PEQ13aw',play:true,seen:47},
  {title:"Glitter Bomb 1.0 vs Porch Pirates",by:"Mark Rober",cat:"Entertainment",url:'https://www.youtube.com/watch?v=xoxhDk-hwuo'},
- {title:"Böcklin, Self-Portrait with Death Playing the Fiddle",by:"Smarthistory",cat:"Art",url:'https://www.youtube.com/watch?v=3oeLGKeNPj0',play:true},
+ {title:"Böcklin, Self-Portrait with Death Playing the Fiddle",by:"Smarthistory",cat:"Art",url:'https://www.youtube.com/watch?v=3oeLGKeNPj0',play:true,seen:91},
  {title:"Sabrina Carpenter - Espresso",by:"SabrinaCarpenterVEVO",cat:"Music",url:'https://www.youtube.com/watch?v=eVli-tstM5E'},
  {title:"COSTA RICA IN 4K 60fps HDR (ULTRA HD)",by:"Jacob + Katie Schwarz",cat:"Nature",url:'https://www.youtube.com/watch?v=LXb3EKWsInQ'},
- {title:"White Light Festival 2019: Sugimoto Bunraku Sonezaki Shinju",by:"Lincoln Center",cat:"Art",url:'https://www.youtube.com/watch?v=84tavwAlPXM',play:true},
+ {title:"White Light Festival 2019: Sugimoto Bunraku Sonezaki Shinju",by:"Lincoln Center",cat:"Art",url:'https://www.youtube.com/watch?v=84tavwAlPXM',play:true,seen:23},
  {title:"Why No One Has Measured The Speed Of Light",by:"Veritasium",cat:"Ideas",url:'https://www.youtube.com/watch?v=pTn6Ewhb27k'},
  {title:"Miley Cyrus - Flowers (Official Video)",by:"MileyCyrusVEVO",cat:"Music",url:'https://www.youtube.com/watch?v=G7KNmW9a75Y'},
  {title:"Grand Theft Auto VI Trailer 1",by:"Rockstar Games",cat:"Gaming",url:'https://www.youtube.com/watch?v=QdBZY2fkU-0'},
  {title:"God of War Laufey - Story Trailer | PS5 Games",by:"PlayStation",cat:"Gaming",url:'https://www.youtube.com/watch?v=wtjGNj3tBtg'},
- {title:"Inside the Brain of an Octopus (Full Episode) | Secrets of the Octopus | Nat Geo Animals",by:"Nat Geo Animals",cat:"Nature",url:'https://www.youtube.com/watch?v=ujH1VmhDQQQ',play:true},
+ {title:"Inside the Brain of an Octopus (Full Episode) | Secrets of the Octopus | Nat Geo Animals",by:"Nat Geo Animals",cat:"Nature",url:'https://www.youtube.com/watch?v=ujH1VmhDQQQ',play:true,seen:71},
  {title:"Dior Summer 2027 Women's Show",by:"Christian Dior",cat:"Fashion",url:'https://www.youtube.com/watch?v=DB7oO82OeD4'},
- {title:"The production process of Nambu Tetsubin (Japanese cast iron kettle) at Nambu Ironware Studio Oitomi",by:"Nambu Ironware Studio Oitomi Global",cat:"Craft",url:'https://www.youtube.com/watch?v=DsquAxKLeqg',play:true},
+ {title:"The production process of Nambu Tetsubin (Japanese cast iron kettle) at Nambu Ironware Studio Oitomi",by:"Nambu Ironware Studio Oitomi Global",cat:"Craft",url:'https://www.youtube.com/watch?v=DsquAxKLeqg',play:true,seen:56},
  {title:"Avengers: Doomsday | Official Trailer | In Theaters December 18",by:"Marvel Entertainment",cat:"Entertainment",url:'https://www.youtube.com/watch?v=irVNGjRFZGk'},
  {title:"“Golden” Official Lyric Video | KPop Demon Hunters | Sony Animation",by:"Sony Pictures Animation",cat:"Music",url:'https://www.youtube.com/watch?v=yebNIHKAC4A'},
- {title:"Cartesian Skepticism - Neo, Meet Rene: Crash Course Philosophy #5",by:"CrashCourse",cat:"Ideas",url:'https://www.youtube.com/watch?v=MLKrmw906TM',play:true},
+ {title:"Cartesian Skepticism - Neo, Meet Rene: Crash Course Philosophy #5",by:"CrashCourse",cat:"Ideas",url:'https://www.youtube.com/watch?v=MLKrmw906TM',play:true,seen:34},
  {title:"How Did Hokusai Create The Great Wave? | Christie's",by:"Christie's",cat:"Art",url:'https://www.youtube.com/watch?v=kEubj3c2How'},
  {title:"Resident Evil Requiem - Launch Trailer | PS5 Games",by:"PlayStation",cat:"Gaming",url:'https://www.youtube.com/watch?v=tDL4kqvMk6c'},
  {title:"The Amazing Wildlife of Africa in Stunning 4K | BBC Earth",by:"BBC Earth",cat:"Nature",url:'https://www.youtube.com/watch?v=-aklu9_skFc'},
@@ -62,9 +64,9 @@ const VIDEOS=[
  {title:"Is Reality Real? The Simulation Argument",by:"Kurzgesagt – In a Nutshell",cat:"Ideas",url:'https://www.youtube.com/watch?v=tlTKTTt47WE'},
  {title:"The unexpected math behind Van Gogh's \"Starry Night\" - Natalya St. Clair",by:"TED-Ed",cat:"Art",url:'https://www.youtube.com/watch?v=PMerSm2ToFY'},
  {title:"Marvel’s Wolverine - Launch Trailer | PS5 Games",by:"PlayStation",cat:"Gaming",url:'https://www.youtube.com/watch?v=G62QQ42Ewwg'},
- {title:"Masterminds: Secrets of the Octopus (Full Episode) | National Geographic",by:"National Geographic",cat:"Nature",url:'https://www.youtube.com/watch?v=ah8U0-fV6k8',play:true},
+ {title:"Masterminds: Secrets of the Octopus (Full Episode) | National Geographic",by:"National Geographic",cat:"Nature",url:'https://www.youtube.com/watch?v=ah8U0-fV6k8',play:true,seen:18},
  {title:"CHANEL Spring Summer 2027 Show — CHANEL Shows",by:"CHANEL",cat:"Fashion",url:'https://www.youtube.com/watch?v=weNFjc2l1Hw'},
- {title:"Making a kyusu teapot - Japanese side handle teapot - on the potter's wheel",by:"ArbeeCeramics",cat:"Craft",url:'https://www.youtube.com/watch?v=NtOGjMHM0Ss',play:true},
+ {title:"Making a kyusu teapot - Japanese side handle teapot - on the potter's wheel",by:"ArbeeCeramics",cat:"Craft",url:'https://www.youtube.com/watch?v=NtOGjMHM0Ss',play:true,seen:43},
  {title:"I Spent 50 Hours Buried Alive",by:"MrBeast",cat:"Entertainment",url:'https://www.youtube.com/watch?v=9bqk6ZUsKyA'},
  {title:"Creepy Nuts「Bling-Bang-Bang-Born」 × TV Anime「マッシュル-MASHLE-」 Collaboration Music Video #BBBBダンス",by:"Creepy Nuts",cat:"Music",url:'https://www.youtube.com/watch?v=mLW35YMzELE'},
  {title:"Plato’s Allegory of the Cave - Alex Gendler",by:"TED-Ed",cat:"Ideas",url:'https://www.youtube.com/watch?v=1RWOpQXTltA'},
@@ -72,15 +74,15 @@ const VIDEOS=[
  {title:"Silent Hill: Townfall - Launch Trailer | PS5 Games",by:"PlayStation",cat:"Gaming",url:'https://www.youtube.com/watch?v=RALnTmNg_ss'},
  {title:"Nature's Most Ingenious Hunting Tactics in 4K | BBC Earth",by:"BBC Earth",cat:"Nature",url:'https://www.youtube.com/watch?v=vZnMcN1fz_4'},
  {title:"Issey Miyake Menswear | Spring/Summer 2027 | Paris Fashion Week",by:"Fashion Feed",cat:"Fashion",url:'https://www.youtube.com/watch?v=XSnDlx5TtZ0'},
- {title:"Hand-Dyed Derby Shoes, Start to Finish",by:"Terry Kim Shoemaker",cat:"Craft",url:'https://www.youtube.com/watch?v=HHEoeL9jRGE',play:true},
+ {title:"Hand-Dyed Derby Shoes, Start to Finish",by:"Terry Kim Shoemaker",cat:"Craft",url:'https://www.youtube.com/watch?v=HHEoeL9jRGE',play:true,seen:12},
  {title:"Egg Drop From Space",by:"Mark Rober",cat:"Entertainment",url:'https://www.youtube.com/watch?v=BYVZh5kqaFg'},
  {title:"Lady Gaga, Bruno Mars - Die With A Smile (Official Music Video)",by:"LadyGagaVEVO",cat:"Music",url:'https://www.youtube.com/watch?v=kPa7bsKwL-c'},
  {title:"Optimistic Nihilism",by:"Kurzgesagt – In a Nutshell",cat:"Ideas",url:'https://www.youtube.com/watch?v=MBRqu0YOH14'},
  {title:"Why Is the ‘Mona Lisa’ So Famous?",by:"Great Big Story",cat:"Art",url:'https://www.youtube.com/watch?v=A_DRNbpsU3Q'},
  {title:"Astro Bot - Launch Trailer | PS5 Games",by:"PlayStation",cat:"Gaming",url:'https://www.youtube.com/watch?v=unYFdcEjV9k'},
- {title:"Do Octopuses Dream? | Deep Questions with James Cameron & Dr. Alex Schnell | National Geographic",by:"National Geographic",cat:"Nature",url:'https://www.youtube.com/watch?v=M4bF4mpvIIE',play:true},
+ {title:"Do Octopuses Dream? | Deep Questions with James Cameron & Dr. Alex Schnell | National Geographic",by:"National Geographic",cat:"Nature",url:'https://www.youtube.com/watch?v=M4bF4mpvIIE',play:true,seen:88},
  {title:"Hermès women's spring-summer 2027 show",by:"Hermès",cat:"Fashion",url:'https://www.youtube.com/watch?v=nPImFW81PUs'},
- {title:"Japanese TOKONAME Kyusu Teapot Handmade Filter Production - SHIHA TEAPOT SHOP",by:"Shiha Teapot Shop Japan",cat:"Craft",url:'https://www.youtube.com/watch?v=muVW75CaCYw',play:true},
+ {title:"Japanese TOKONAME Kyusu Teapot Handmade Filter Production - SHIHA TEAPOT SHOP",by:"Shiha Teapot Shop Japan",cat:"Craft",url:'https://www.youtube.com/watch?v=muVW75CaCYw',play:true,seen:100},
  {title:"Last To Leave Circle Wins $500,000",by:"MrBeast",cat:"Entertainment",url:'https://www.youtube.com/watch?v=zxYjTTXc-J8'},
  {title:"Justice: What's The Right Thing To Do? Episode 01 \"THE MORAL SIDE OF MURDER\"",by:"Harvard University",cat:"Ideas",url:'https://www.youtube.com/watch?v=kBdfcR-8hEY'},
  {title:"Rayman Legends Retold - Launch Trailer | PS5 Games",by:"PlayStation",cat:"Gaming",url:'https://www.youtube.com/watch?v=_SgI95vXWag'},
@@ -90,7 +92,7 @@ const VIDEOS=[
  {title:"Post Malone Has His Brain Hacked By Spicy Wings | Hot Ones",by:"First We Feast",cat:"Entertainment",url:'https://www.youtube.com/watch?v=A2aSmJ-SXCo'},
  {title:"Animal Fights You Have to See to Believe | 4K UHD | BBC Earth",by:"BBC Earth",cat:"Nature",url:'https://www.youtube.com/watch?v=c9XpGXEA-bI'},
  {title:"JIL SANDER SPRING/SUMMER 2027 BY SIMONE BELLOTTI",by:"JIL SANDER",cat:"Fashion",url:'https://www.youtube.com/watch?v=MhMSkxnG0Ik'},
- {title:"Japanese Cast Iron Kettle Artisans Introduce Antique Tetsubin and Tea Ceremony Kettles",by:"Nambu Ironware Studio Oitomi Global",cat:"Craft",url:'https://www.youtube.com/watch?v=pemd66T-Cdo',play:true},
+ {title:"Japanese Cast Iron Kettle Artisans Introduce Antique Tetsubin and Tea Ceremony Kettles",by:"Nambu Ironware Studio Oitomi Global",cat:"Craft",url:'https://www.youtube.com/watch?v=pemd66T-Cdo',play:true,seen:29},
  {title:"Backyard Squirrel Maze 1.0- Ninja Warrior Course",by:"Mark Rober",cat:"Entertainment",url:'https://www.youtube.com/watch?v=hFZFjoX2cGg'},
  {title:"Valentino | Spring/Summer 2027 | Paris Fashion Week",by:"Fashion Feed",cat:"Fashion",url:'https://www.youtube.com/watch?v=tBrJurHjewk'},
  {title:"Handmade Chelsea Boots: From Pattern to Finished Shoe",by:"AL-QASIM CRAFT",cat:"Craft",url:'https://www.youtube.com/watch?v=95rgcDpmzmA'}
@@ -175,18 +177,23 @@ handwritten hello placed beside the plate makes the presentation feel more perso
  good hospitality knows that thoughtful preparation creates memorable experiences, whether entertaining
 at home or working together in the field.`}
 };
+/* EMAILS. Newest first. Rule: every email is sent to C-2, and the visitor is a co-worker who gets a copy (Cc).
+   No names, only codes. from:'E-7' becomes E7@CES.com by itself. To and Cc are added by themselves.
+   Sender codes: E-7 Evidence Division, R-3 Records Division, T-1 Transmission Network, W-4 Workstation Services. */
+const MAIL_TO='C-2',MAIL_DOMAIN='CES.com';
 const MAIL=[
- {id:'m6',from:'Evidence Division',subject:'D01: maker enquiries',date:'29 Dec',body:`Agent,
+ {id:'m6',from:'E-7',subject:'D01: maker enquiries',date:'29 Dec',body:`C-2,
 
 The exhibits in Case D01 carry maker's marks. Four makers are identified.
 
-Their websites have been added to the permitted list on your workstation. Review each listing against the exhibit register and report any difference.
+Their websites have been added to the permitted list. Review each listing against the exhibit register and report any difference.
 
 Purchasing remains disabled.
 
+E-7
 Evidence Division
 CASE D01`,links:[['www.luigibanucci.it','Luigi Banucci'],['www.tetsuen.jp','鉄円 TETSUEN'],['www.falmet.com','FALMET'],['www.ablage.de','ABLAGE']]},
- {id:'m5',from:'Evidence Division',subject:'D01: Exhibit 02',date:'28 Dec',body:`Agent,
+ {id:'m5',from:'E-7',subject:'D01: Exhibit 02',date:'28 Dec',body:`C-2,
 
 Exhibit 02 is two cups and one plate. The cups share one design. One is a natural material. One is metal.
 
@@ -196,9 +203,12 @@ Second party attributed to X-98.
 
 ANALYSIS REQUIRED
 
+E-7
 Evidence Division
 CASE D01 / EXHIBIT 02`},
- {id:'m4',from:'Transmission Network',subject:'Bureau status',date:'27 Dec',body:`TOKYO: ONLINE
+ {id:'m4',from:'T-1',subject:'Bureau status',date:'27 Dec',body:`C-2,
+
+TOKYO: ONLINE
 TORONTO: OFFLINE
 PARIS: OFFLINE
 LONDON: OFFLINE
@@ -206,31 +216,35 @@ MILAN: OFFLINE
 
 Transmission 001 is available on the Radio.
 
+T-1
 Transmission Network`},
- {id:'m3',from:'Records Division',subject:'D01: scene photographs',date:'26 Dec',body:`Agent,
+ {id:'m3',from:'R-3',subject:'D01: scene photographs',date:'26 Dec',body:`C-2,
 
-Scene photographs for Case D01 are being transferred to your workstation. Files appear in the case folder as they clear review.
+Scene photographs for Case D01 are being transferred. Files appear in the case folder as they clear review.
 
 Do not copy. Do not print.
 
+R-3
 Records Division
 CASE D01`},
- {id:'m2',from:'Records Division',subject:'D01: assignment',date:'25 Dec',body:`Agent,
+ {id:'m2',from:'R-3',subject:'D01: assignment',date:'25 Dec',body:`C-2,
 
 You are assigned to Case D01.
 
 A missing person report was received by police and referred to CES. The subject is an actress, aged 23. Her name is withheld from this message.
 
-The case folder is on your desktop.
+The case folder is on your desktop. Staff in copy have the same folder.
 
+R-3
 Records Division
 CASE D01`},
- {id:'m1',from:'Workstation Services',subject:'Conditions of use',date:'25 Dec',body:`Welcome Agent. You may proceed.
+ {id:'m1',from:'W-4',subject:'Conditions of use',date:'25 Dec',body:`C-2,
 
-This workstation is property of CES. It connects to permitted websites only. Outgoing mail, purchasing and external drives are disabled.
+All workstations are property of CES. They connect to permitted websites only. Outgoing mail, purchasing and external drives are disabled.
 
 Chess is permitted during breaks.
 
+W-4
 Workstation Services`}
 ];
 const BUREAUS=[['Toronto','America/Toronto',0],['Paris','Europe/Paris',0],['London','Europe/London',0],['Milan','Europe/Rome',0],['Tokyo','Asia/Tokyo',1]];
@@ -252,6 +266,17 @@ const LB_GROUPS=[['tut','Tutti','All'],['tav','Tavoli','Tables'],['sed','Sedute'
 const lbCards=l=>`<ul class="lbg">${l.map(([n,i,e,g,u,p])=>{const c=`<span class="lbp">${p?`<img src="${p}" alt="">`:`<i>${n}</i>`}</span><b>${p?n+' ':''}${i}</b><small>${e}</small>`;return `<li class="g-${g}">${u?`<a href="#" data-go="${u}">${c}</a>`:`<div>${c}</div>`}</li>`}).join('')}</ul>`;
 const lbPage=(on,path,body)=>`<div class="lb"><div class="lbt"><span>Italia</span><a href="#" data-go="www.luigibanucci.it/contatti">Contatti</a></div><header><h1><a href="#" data-go="www.luigibanucci.it">Luigi Banucci</a></h1><nav>${[['prodotti','Prodotti'],['t01','Tavolo T01'],['contatti','Contatti']].map(([k,l])=>`<a href="#" data-go="www.luigibanucci.it/${k}"${k===on?' aria-current="page"':''}>${l}</a>`).join('')}</nav></header>${path?`<p class="lbb"><a href="#" data-go="www.luigibanucci.it">Luigi Banucci</a>${path.map(([l,u])=>` / ${u?`<a href="#" data-go="www.luigibanucci.it/${u}">${l}</a>`:`<b>${l}</b>`}`).join('')}</p>`:''}<main>${body}</main><section class="lbn"><div><b>Prodotti</b><p>Tavoli, sedute, contenitori e letti.</p><p>Tables, seating, storage and beds.</p><a href="#" data-go="www.luigibanucci.it/prodotti">Vedi tutti</a></div><div><b>Contatti</b><p>Per prezzi e ordini.</p><p>For prices and orders.</p><a href="#" data-go="www.luigibanucci.it/contatti">Scrivici</a></div></section><footer>Luigi Banucci</footer></div>`;
 /* Each website: title + html. A key such as 'www.site.jp/page' is a second page of that site. Links use data-go, order buttons use data-buy. */
+/* THE STAPLE MAKER: name. Everything on the site comes from this list.
+   key, name, staples in a box (1 = sold alone), width mm, leg mm, steel. Photos: assets/name-KEY.webp and assets/name-KEY-box.webp */
+const ST_URL='www.name.co.jp',ST_PRICE=880;
+const ST_ITEMS=[
+['paper','for paper',1000,8.4,5,'steel'],
+['thick','for thick paper',1000,11.5,10,'steel'],
+['records','for records',1000,8.4,5,'stainless steel'],
+['wood','for wood',500,12,13,'steel'],
+['one','one',1,8.4,5,'stainless steel']];
+const stYen=n=>'¥'+n.toLocaleString('en');
+const stPage=b=>`<div class="stp"><h1><a href="#" data-go="${ST_URL}"><img src="assets/name-logo.svg" alt="name."></a></h1>${b}</div>`;
 const SITES={
 'www.luigibanucci.it':{title:'Luigi Banucci',html:lbPage('',0,`<a class="lbh" href="#" data-go="www.luigibanucci.it/t01"><img src="assets/luigi-room.jpg" alt="The T01 low table in an empty room with sun on the wall"></a>
 <div class="lbi"><h2>Tavolo T01</h2><p>Un piano quadrato su una base lunga. Tutto in legno scuro.</p><p>A square top on a long base. All in dark wood.</p><a class="lbk" href="#" data-go="www.luigibanucci.it/t01">Vedi il tavolo</a></div>`)},
@@ -305,3 +330,8 @@ ${[['n','Name','text',1],['e','Email','email',1],['p','Phone number','tel',0],['
 'www.ablage.de/contact':{title:'Contact - ABLAGE',html:abPage('contact',`<form data-contact autocomplete="off">${[['n','Name','text',1],['e','Email','email',1],['p','Phone number','tel',0],['a','Address','text',0]].map(([k,l,t,r])=>`<label for="ab-${k}">${l}</label><input id="ab-${k}" type="${t}"${r?' required':''}>`).join('')}
 <label for="ab-m">Message</label><textarea id="ab-m" rows="4" required></textarea><button>Send</button></form>`)}
 };
+/* name. group = its heading on the Permitted Sites page. */
+Object.assign(SITES,{
+[ST_URL]:{title:'name.',group:'Office supplies',html:stPage(`<ul class="stg">${ST_ITEMS.map(([k,n])=>`<li><a href="#" data-go="${ST_URL}/${k}"><img src="assets/name-${k}.webp" alt="">${n}</a></li>`).join('')}</ul>`)},
+...Object.fromEntries(ST_ITEMS.map(([k,n,q,w,l,m])=>[ST_URL+'/'+k,{title:n+' - name.',html:stPage(`<div class="sti${q>1?'':' solo'}"><img src="assets/name-${k}.webp" alt="${q>1?'A strip of staples':'One staple'}">${q>1?`<img src="assets/name-${k}-box.webp" alt="A plain white box with the name. logo">`:''}</div><div class="std"><h2>${n}</h2><p>${q.toLocaleString('en')} ${q>1?'staples':'staple'}<br>${w} × ${l} mm<br>${m}</p><p>${stYen(ST_PRICE)}${q>1?`<br>100 boxes ${stYen(ST_PRICE*100)}`:''}</p><button data-buy>order</button></div>`)}]))
+});
