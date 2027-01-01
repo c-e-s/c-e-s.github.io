@@ -17,6 +17,84 @@ const PHOTOS=[
 const MUSIC=[
  {title:'StemChop Performance 8',artist:'',src:'assets/stemchop-performance-8.mp3'}
 ];
+/* The video site and app. Change its name and address here. The icon is I.tube in os.js. */
+const TV_NAME='CCTube',TV_URL='cctube.ces';
+/* url = the video's YouTube link, by = channel, cat = tab. Only videos with play:true can be watched.
+   The others show "This video is blocked". */
+const VIDEOS=[
+ {title:"Grand Theft Auto VI Launch Trailer",by:"Rockstar Games",cat:"Gaming",url:'https://www.youtube.com/watch?v=rz1B4B2yBZY'},
+ {title:"Grand Theft Auto VI Trailer 2",by:"Rockstar Games",cat:"Gaming",url:'https://www.youtube.com/watch?v=VQRLujxTm3c'},
+ {title:"My Octopus Teacher | Official Trailer | Netflix",by:"Netflix",cat:"Nature",url:'https://www.youtube.com/watch?v=3s0LTDhqe5A',play:true},
+ {title:"ROSÉ & Bruno Mars - APT. (Official Music Video)",by:"ROSÉ",cat:"Music",url:'https://www.youtube.com/watch?v=ekr2nIex040'},
+ {title:"Chikamatsu's First Domestic Masterpiece EXPLAINED・Sonezaki Shinjū (1719)",by:"Kabuki In-Depth",cat:"Art",url:'https://www.youtube.com/watch?v=YG_lShXr8LA',play:true},
+ {title:"$456,000 Squid Game In Real Life!",by:"MrBeast",cat:"Entertainment",url:'https://www.youtube.com/watch?v=0e3GPea1Tyg'},
+ {title:"100 Year Forge! The Slow Handmade Process Behind One Japanese Knife",by:"Japanese Food Craftsman",cat:"Craft",url:'https://www.youtube.com/watch?v=McOMs8opatg',play:true},
+ {title:"Rick Owens | Fall/Winter 2026/27 | Paris Fashion Week",by:"Fashion Feed",cat:"Fashion",url:'https://www.youtube.com/watch?v=cVUY03BMJMs'},
+ {title:"What Descartes actually meant",by:"Philosophy for Everyday Life",cat:"Ideas",url:'https://www.youtube.com/watch?v=kkktP9gp_dk',play:true},
+ {title:"YOASOBI「アイドル」 Official Music Video",by:"YOASOBI",cat:"Music",url:'https://www.youtube.com/watch?v=ZRtdQ81jPUQ'},
+ {title:"Math's Fundamental Flaw",by:"Veritasium",cat:"Ideas",url:'https://www.youtube.com/watch?v=HeQX2HjkcNo'},
+ {title:"Gyotaku Fish Printing with Dwight Hwang",by:"Smithsonian's National Museum of Natural History",cat:"Art",url:'https://www.youtube.com/watch?v=ooAj0jnTk4c',play:true},
+ {title:"The Egg - A Short Story",by:"Kurzgesagt – In a Nutshell",cat:"Ideas",url:'https://www.youtube.com/watch?v=h6fcK_fRYaI'},
+ {title:"NewJeans (뉴진스) 'Super Shy' Official MV",by:"HYBE LABELS",cat:"Music",url:'https://www.youtube.com/watch?v=ArmDp-zijuc'},
+ {title:"Traditional Japanese Puppetry: Beyond Bunraku (人形浄瑠璃)",by:"Dym Sensei",cat:"Art",url:'https://www.youtube.com/watch?v=wnc7PEQ13aw',play:true},
+ {title:"Glitter Bomb 1.0 vs Porch Pirates",by:"Mark Rober",cat:"Entertainment",url:'https://www.youtube.com/watch?v=xoxhDk-hwuo'},
+ {title:"Böcklin, Self-Portrait with Death Playing the Fiddle",by:"Smarthistory",cat:"Art",url:'https://www.youtube.com/watch?v=3oeLGKeNPj0',play:true},
+ {title:"Sabrina Carpenter - Espresso",by:"SabrinaCarpenterVEVO",cat:"Music",url:'https://www.youtube.com/watch?v=eVli-tstM5E'},
+ {title:"COSTA RICA IN 4K 60fps HDR (ULTRA HD)",by:"Jacob + Katie Schwarz",cat:"Nature",url:'https://www.youtube.com/watch?v=LXb3EKWsInQ'},
+ {title:"White Light Festival 2019: Sugimoto Bunraku Sonezaki Shinju",by:"Lincoln Center",cat:"Art",url:'https://www.youtube.com/watch?v=84tavwAlPXM',play:true},
+ {title:"Why No One Has Measured The Speed Of Light",by:"Veritasium",cat:"Ideas",url:'https://www.youtube.com/watch?v=pTn6Ewhb27k'},
+ {title:"Miley Cyrus - Flowers (Official Video)",by:"MileyCyrusVEVO",cat:"Music",url:'https://www.youtube.com/watch?v=G7KNmW9a75Y'},
+ {title:"Grand Theft Auto VI Trailer 1",by:"Rockstar Games",cat:"Gaming",url:'https://www.youtube.com/watch?v=QdBZY2fkU-0'},
+ {title:"God of War Laufey - Story Trailer | PS5 Games",by:"PlayStation",cat:"Gaming",url:'https://www.youtube.com/watch?v=wtjGNj3tBtg'},
+ {title:"Inside the Brain of an Octopus (Full Episode) | Secrets of the Octopus | Nat Geo Animals",by:"Nat Geo Animals",cat:"Nature",url:'https://www.youtube.com/watch?v=ujH1VmhDQQQ',play:true},
+ {title:"Dior Summer 2027 Women's Show",by:"Christian Dior",cat:"Fashion",url:'https://www.youtube.com/watch?v=DB7oO82OeD4'},
+ {title:"The production process of Nambu Tetsubin (Japanese cast iron kettle) at Nambu Ironware Studio Oitomi",by:"Nambu Ironware Studio Oitomi Global",cat:"Craft",url:'https://www.youtube.com/watch?v=DsquAxKLeqg',play:true},
+ {title:"Avengers: Doomsday | Official Trailer | In Theaters December 18",by:"Marvel Entertainment",cat:"Entertainment",url:'https://www.youtube.com/watch?v=irVNGjRFZGk'},
+ {title:"“Golden” Official Lyric Video | KPop Demon Hunters | Sony Animation",by:"Sony Pictures Animation",cat:"Music",url:'https://www.youtube.com/watch?v=yebNIHKAC4A'},
+ {title:"Cartesian Skepticism - Neo, Meet Rene: Crash Course Philosophy #5",by:"CrashCourse",cat:"Ideas",url:'https://www.youtube.com/watch?v=MLKrmw906TM',play:true},
+ {title:"How Did Hokusai Create The Great Wave? | Christie's",by:"Christie's",cat:"Art",url:'https://www.youtube.com/watch?v=kEubj3c2How'},
+ {title:"Resident Evil Requiem - Launch Trailer | PS5 Games",by:"PlayStation",cat:"Gaming",url:'https://www.youtube.com/watch?v=tDL4kqvMk6c'},
+ {title:"The Amazing Wildlife of Africa in Stunning 4K | BBC Earth",by:"BBC Earth",cat:"Nature",url:'https://www.youtube.com/watch?v=-aklu9_skFc'},
+ {title:"Women’s Spring-Summer 2027 Show I LOUIS VUITTON",by:"Louis Vuitton",cat:"Fashion",url:'https://www.youtube.com/watch?v=eWOl2RhllrE'},
+ {title:"Making bespoke boots from scratch ( pattern making, boot upper, handwelting ), handmade boots",by:"Kustom Kraft Bootmaker",cat:"Craft",url:'https://www.youtube.com/watch?v=cJUIP9Pf7uA'},
+ {title:"Javier Bardem Rocks Out While Eating Spicy Wings | Hot Ones",by:"First We Feast",cat:"Entertainment",url:'https://www.youtube.com/watch?v=tzFSaK-4oOQ'},
+ {title:"Billie Eilish - BIRDS OF A FEATHER (Official Music Video)",by:"BillieEilishVEVO",cat:"Music",url:'https://www.youtube.com/watch?v=V9PVRfjEBTI'},
+ {title:"Is Reality Real? The Simulation Argument",by:"Kurzgesagt – In a Nutshell",cat:"Ideas",url:'https://www.youtube.com/watch?v=tlTKTTt47WE'},
+ {title:"The unexpected math behind Van Gogh's \"Starry Night\" - Natalya St. Clair",by:"TED-Ed",cat:"Art",url:'https://www.youtube.com/watch?v=PMerSm2ToFY'},
+ {title:"Marvel’s Wolverine - Launch Trailer | PS5 Games",by:"PlayStation",cat:"Gaming",url:'https://www.youtube.com/watch?v=G62QQ42Ewwg'},
+ {title:"Masterminds: Secrets of the Octopus (Full Episode) | National Geographic",by:"National Geographic",cat:"Nature",url:'https://www.youtube.com/watch?v=ah8U0-fV6k8',play:true},
+ {title:"CHANEL Spring Summer 2027 Show — CHANEL Shows",by:"CHANEL",cat:"Fashion",url:'https://www.youtube.com/watch?v=weNFjc2l1Hw'},
+ {title:"Making a kyusu teapot - Japanese side handle teapot - on the potter's wheel",by:"ArbeeCeramics",cat:"Craft",url:'https://www.youtube.com/watch?v=NtOGjMHM0Ss',play:true},
+ {title:"I Spent 50 Hours Buried Alive",by:"MrBeast",cat:"Entertainment",url:'https://www.youtube.com/watch?v=9bqk6ZUsKyA'},
+ {title:"Creepy Nuts「Bling-Bang-Bang-Born」 × TV Anime「マッシュル-MASHLE-」 Collaboration Music Video #BBBBダンス",by:"Creepy Nuts",cat:"Music",url:'https://www.youtube.com/watch?v=mLW35YMzELE'},
+ {title:"Plato’s Allegory of the Cave - Alex Gendler",by:"TED-Ed",cat:"Ideas",url:'https://www.youtube.com/watch?v=1RWOpQXTltA'},
+ {title:"The Story Behind: The Great Wave Off Kanagawa | That Art History Girl",by:"That Art History Girl",cat:"Art",url:'https://www.youtube.com/watch?v=kzqNgBjDdBA'},
+ {title:"Silent Hill: Townfall - Launch Trailer | PS5 Games",by:"PlayStation",cat:"Gaming",url:'https://www.youtube.com/watch?v=RALnTmNg_ss'},
+ {title:"Nature's Most Ingenious Hunting Tactics in 4K | BBC Earth",by:"BBC Earth",cat:"Nature",url:'https://www.youtube.com/watch?v=vZnMcN1fz_4'},
+ {title:"Issey Miyake Menswear | Spring/Summer 2027 | Paris Fashion Week",by:"Fashion Feed",cat:"Fashion",url:'https://www.youtube.com/watch?v=XSnDlx5TtZ0'},
+ {title:"Hand-Dyed Derby Shoes, Start to Finish",by:"Terry Kim Shoemaker",cat:"Craft",url:'https://www.youtube.com/watch?v=HHEoeL9jRGE',play:true},
+ {title:"Egg Drop From Space",by:"Mark Rober",cat:"Entertainment",url:'https://www.youtube.com/watch?v=BYVZh5kqaFg'},
+ {title:"Lady Gaga, Bruno Mars - Die With A Smile (Official Music Video)",by:"LadyGagaVEVO",cat:"Music",url:'https://www.youtube.com/watch?v=kPa7bsKwL-c'},
+ {title:"Optimistic Nihilism",by:"Kurzgesagt – In a Nutshell",cat:"Ideas",url:'https://www.youtube.com/watch?v=MBRqu0YOH14'},
+ {title:"Why Is the ‘Mona Lisa’ So Famous?",by:"Great Big Story",cat:"Art",url:'https://www.youtube.com/watch?v=A_DRNbpsU3Q'},
+ {title:"Astro Bot - Launch Trailer | PS5 Games",by:"PlayStation",cat:"Gaming",url:'https://www.youtube.com/watch?v=unYFdcEjV9k'},
+ {title:"Do Octopuses Dream? | Deep Questions with James Cameron & Dr. Alex Schnell | National Geographic",by:"National Geographic",cat:"Nature",url:'https://www.youtube.com/watch?v=M4bF4mpvIIE',play:true},
+ {title:"Hermès women's spring-summer 2027 show",by:"Hermès",cat:"Fashion",url:'https://www.youtube.com/watch?v=nPImFW81PUs'},
+ {title:"Japanese TOKONAME Kyusu Teapot Handmade Filter Production - SHIHA TEAPOT SHOP",by:"Shiha Teapot Shop Japan",cat:"Craft",url:'https://www.youtube.com/watch?v=muVW75CaCYw',play:true},
+ {title:"Last To Leave Circle Wins $500,000",by:"MrBeast",cat:"Entertainment",url:'https://www.youtube.com/watch?v=zxYjTTXc-J8'},
+ {title:"Justice: What's The Right Thing To Do? Episode 01 \"THE MORAL SIDE OF MURDER\"",by:"Harvard University",cat:"Ideas",url:'https://www.youtube.com/watch?v=kBdfcR-8hEY'},
+ {title:"Rayman Legends Retold - Launch Trailer | PS5 Games",by:"PlayStation",cat:"Gaming",url:'https://www.youtube.com/watch?v=_SgI95vXWag'},
+ {title:"Breathtaking Ocean Wildlife In 4K | BBC Earth",by:"BBC Earth",cat:"Nature",url:'https://www.youtube.com/watch?v=2tyLK9OB7Jc'},
+ {title:"Schiaparelli | Spring/Summer 2027 | Paris Fashion Week",by:"Fashion Feed",cat:"Fashion",url:'https://www.youtube.com/watch?v=7HTLc1RmRBM'},
+ {title:"Shoe making tutorial | HANDMADE | hand-welted boots",by:"Sobreiro Boots",cat:"Craft",url:'https://www.youtube.com/watch?v=ENjTdSGIdlw'},
+ {title:"Post Malone Has His Brain Hacked By Spicy Wings | Hot Ones",by:"First We Feast",cat:"Entertainment",url:'https://www.youtube.com/watch?v=A2aSmJ-SXCo'},
+ {title:"Animal Fights You Have to See to Believe | 4K UHD | BBC Earth",by:"BBC Earth",cat:"Nature",url:'https://www.youtube.com/watch?v=c9XpGXEA-bI'},
+ {title:"JIL SANDER SPRING/SUMMER 2027 BY SIMONE BELLOTTI",by:"JIL SANDER",cat:"Fashion",url:'https://www.youtube.com/watch?v=MhMSkxnG0Ik'},
+ {title:"Japanese Cast Iron Kettle Artisans Introduce Antique Tetsubin and Tea Ceremony Kettles",by:"Nambu Ironware Studio Oitomi Global",cat:"Craft",url:'https://www.youtube.com/watch?v=pemd66T-Cdo',play:true},
+ {title:"Backyard Squirrel Maze 1.0- Ninja Warrior Course",by:"Mark Rober",cat:"Entertainment",url:'https://www.youtube.com/watch?v=hFZFjoX2cGg'},
+ {title:"Valentino | Spring/Summer 2027 | Paris Fashion Week",by:"Fashion Feed",cat:"Fashion",url:'https://www.youtube.com/watch?v=tBrJurHjewk'},
+ {title:"Handmade Chelsea Boots: From Pattern to Finished Shoe",by:"AL-QASIM CRAFT",cat:"Craft",url:'https://www.youtube.com/watch?v=95rgcDpmzmA'}
+];
 const DOCS={
 summary:{name:'Case summary.txt',text:`COGITO ERGO SUM
 EST. 19██
@@ -165,7 +243,7 @@ const haPage=(on,body)=>`
 <footer><a href="#" data-go="www.falmet.com/contact">Contact</a><i></i><a href="#" data-go="www.falmet.com/legal">Legal notice</a>
 <details><summary aria-label="Menu"><u></u><u></u><u></u></summary><nav>${[['footwear','Footwear'],['contact','Contact'],['legal','Legal notice']].map(([k,l])=>`<a href="#" data-go="www.falmet.com/${k}"${k===on?' aria-current="page"':''}>${l}</a>`).join('')}</nav></details></footer></div>`;
 /* ABLAGE photos. Portrait 3:4 works best. Put the file in assets/ and its path here, for example ['Front','assets/ablage-front.jpg']. */
-const AB_VIEWS=[['Front',''],['Back',''],['Detail','']];
+const AB_VIEWS=[['Front','assets/ablage-front.jpg'],['Back','assets/ablage-back.jpg'],['Detail','assets/ablage-detail.jpg']];
 const abPic=(v,p)=>p?`<img src="${p}" alt="${v}">`:`<div class="slot" role="img" aria-label="${v}, photograph to follow"></div>`;
 const abPage=(on,body)=>`<div class="ab${on?'':' front'}"><header><details><summary>Menu</summary><nav>${[['','Home'],['/clothing','Clothing'],['/contact','Contact']].map(([k,l])=>`<a href="#" data-go="www.ablage.de${k}"${k.slice(1)===on?' aria-current="page"':''}>${l}</a>`).join('')}</nav></details><h1><a href="#" data-go="www.ablage.de">ABLAGE</a></h1><a href="#" data-go="www.ablage.de/contact">Contact</a></header><main>${body}</main><footer>ABLAGE</footer></div>`;
 /* Luigi Banucci. LB_ITEMS = the product cards: [number, Italian, English, group, page, photo]. Cards with no photo show only the number. */
