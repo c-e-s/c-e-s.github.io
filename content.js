@@ -247,7 +247,8 @@ Chess is permitted during breaks.
 W-4
 Workstation Services`}
 ];
-const BUREAUS=[['Toronto','America/Toronto',0],['Paris','Europe/Paris',0],['London','Europe/London',0],['Milan','Europe/Rome',0],['Tokyo','Asia/Tokyo',1]];
+/* RADIO. City, time zone, then 1 = it is transmitting, 0 = no signal. */
+const BUREAUS=[['Meza','Asia/Tokyo',0],['Toronto','America/Toronto',0],['Paris','Europe/Paris',0],['London','Europe/London',0],['Milan','Europe/Rome',0],['Tokyo','Asia/Tokyo',1]];
 const pic=(file,src='')=>src?`<img src="${src}" alt="${file}">`:`<div class="noimg"><i></i>${file}</div>`;
 const teHead=on=>`
 <div class="te"><header><h1 lang="ja">鉄円</h1><p>TETSUEN</p></header>
