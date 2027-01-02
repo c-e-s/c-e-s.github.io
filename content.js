@@ -21,8 +21,16 @@ const MUSIC=[
 const TV_NAME='CCTube',TV_URL='cctube.ces';
 /* url = the video's YouTube link, by = channel, cat = tab. Only videos with play:true can be watched.
    The others show "This video is blocked". seen:64 draws the red bar under the picture, 64% watched.
-   TV_BECAUSE is the "Because you watched ..." row: the name to show, then three video links' codes. */
-const TV_BECAUSE={name:'Gyotaku Fish Printing',videos:['ujH1VmhDQQQ','kEubj3c2How','M4bF4mpvIIE']};
+   TV_BECAUSE is the "Because you watched ..." row: the name to show, then three video links' codes. It moves to the next line of the list each time the home screen changes. */
+/* The home screen changes by itself: TV_EVERY = hours between changes, TV_HOME = [videos that play, blocked videos] shown each time.
+   To release a video with a collection, add from:'2027-03-01 21:00' to it. It stays hidden until then. Add pin:'2027-03-08 21:00' to keep it first on the home screen until that date. */
+const TV_EVERY=3,TV_HOME=[8,16];
+const TV_BECAUSE=[
+ {name:'Gyotaku Fish Printing',videos:['ujH1VmhDQQQ','kEubj3c2How','M4bF4mpvIIE']},
+ {name:'Sonezaki Shinjū',videos:['kEUQNvn8EJQ','0UoG6Y8N-k4','oc3dWwbctw4']},
+ {name:'What Descartes actually meant',videos:['LmxlcJFTaYU','UHwVyplU3Pg','tlTKTTt47WE']},
+ {name:'100 Year Forge!',videos:['tRhh-hINOVs','QiSZEJG30Z8','NDzBswHxr7s']}
+];
 const VIDEOS=[
  {title:"Grand Theft Auto VI Launch Trailer",by:"Rockstar Games",cat:"Gaming",url:'https://www.youtube.com/watch?v=rz1B4B2yBZY'},
  {title:"Grand Theft Auto VI Trailer 2",by:"Rockstar Games",cat:"Gaming",url:'https://www.youtube.com/watch?v=VQRLujxTm3c'},
@@ -95,7 +103,45 @@ const VIDEOS=[
  {title:"Japanese Cast Iron Kettle Artisans Introduce Antique Tetsubin and Tea Ceremony Kettles",by:"Nambu Ironware Studio Oitomi Global",cat:"Craft",url:'https://www.youtube.com/watch?v=pemd66T-Cdo',play:true,seen:29},
  {title:"Backyard Squirrel Maze 1.0- Ninja Warrior Course",by:"Mark Rober",cat:"Entertainment",url:'https://www.youtube.com/watch?v=hFZFjoX2cGg'},
  {title:"Valentino | Spring/Summer 2027 | Paris Fashion Week",by:"Fashion Feed",cat:"Fashion",url:'https://www.youtube.com/watch?v=tBrJurHjewk'},
- {title:"Handmade Chelsea Boots: From Pattern to Finished Shoe",by:"AL-QASIM CRAFT",cat:"Craft",url:'https://www.youtube.com/watch?v=95rgcDpmzmA'}
+ {title:"Handmade Chelsea Boots: From Pattern to Finished Shoe",by:"AL-QASIM CRAFT",cat:"Craft",url:'https://www.youtube.com/watch?v=95rgcDpmzmA'},
+ {title:"How do you know you exist? - James Zucker",by:"TED-Ed",cat:"Ideas",url:'https://www.youtube.com/watch?v=LmxlcJFTaYU',play:true,seen:92},
+ {title:"Who am I? A philosophical inquiry - Amy Adkins",by:"TED-Ed",cat:"Ideas",url:'https://www.youtube.com/watch?v=UHwVyplU3Pg',play:true,seen:57},
+ {title:"Japan, Kabuki, and Bunraku: Crash Course Theater #23",by:"CrashCourse",cat:"Art",url:'https://www.youtube.com/watch?v=oc3dWwbctw4',play:true,seen:40},
+ {title:"Ningyo Johruri Bunraku Puppet Theatre",by:"UNESCO",cat:"Art",url:'https://www.youtube.com/watch?v=kEUQNvn8EJQ',play:true,seen:100},
+ {title:"Sugimoto Bunraku",by:"Japan Foundation国際交流基金",cat:"Art",url:'https://www.youtube.com/watch?v=0UoG6Y8N-k4',play:true,seen:29},
+ {title:"Bunraku puppet theatre",by:"文化庁 bunkachannel",cat:"Art",url:'https://www.youtube.com/watch?v=0hoK3RFvxwM',play:true,seen:76},
+ {title:"The Wonders of the Puppet Theatre! ・ Spring Bunraku Performances",by:"Kabuki In-Depth",cat:"Art",url:'https://www.youtube.com/watch?v=a1hh6GcKY7I',play:true,seen:15},
+ {title:"Japanese Traditional Metal Casting",by:"sugimorieitoku",cat:"Craft",url:'https://www.youtube.com/watch?v=QiSZEJG30Z8',play:true,seen:100},
+ {title:"How An 800 YEAR OLD Blacksmithing Workshop Makes A Knife",by:"Knifewear",cat:"Craft",url:'https://www.youtube.com/watch?v=tRhh-hINOVs',play:true,seen:52},
+ {title:"Yuwake; the Japanese method of casting molten metal into hot water.",by:"Ford Hallam's Japanese Metalwork Channel",cat:"Craft",url:'https://www.youtube.com/watch?v=NDzBswHxr7s',play:true,seen:88},
+ {title:"How Brass Castings Are Made in an Old Japanese Foundry",by:"Inside Japanese Factories",cat:"Craft",url:'https://www.youtube.com/watch?v=aiiuy8khFoQ',play:true,seen:21},
+ {title:"Why is this painting so captivating? - James Earle and Christina Bozsik",by:"TED-Ed",cat:"Art",url:'https://www.youtube.com/watch?v=loMy3sbW64g'},
+ {title:"Who decides what art means? - Hayley Levitt",by:"TED-Ed",cat:"Art",url:'https://www.youtube.com/watch?v=HoXyw909Qu0'},
+ {title:"Mary's Room: A philosophical thought experiment - Eleanor Nelsen",by:"TED-Ed",cat:"Ideas",url:'https://www.youtube.com/watch?v=mGYmiQkah4o'},
+ {title:"The Fermi Paradox — Where Are All The Aliens? (1/2)",by:"Kurzgesagt – In a Nutshell",cat:"Ideas",url:'https://www.youtube.com/watch?v=sNhhvQGsMEc'},
+ {title:"TIMELAPSE OF THE FUTURE: A Journey to the End of Time (4K)",by:"melodysheep",cat:"Ideas",url:'https://www.youtube.com/watch?v=uD4izuDMUQA'},
+ {title:"Chanel | Fall Winter 2026/2027 | Paris Fashion Week",by:"FF Channel",cat:"Fashion",url:'https://www.youtube.com/watch?v=bXVQs910s1c'},
+ {title:"Dior | Fall Winter 2026/2027 | Paris Fashion Week",by:"FF Channel",cat:"Fashion",url:'https://www.youtube.com/watch?v=uKjcTumRcPQ'},
+ {title:"Louis Vuitton | Fall Winter 2026/2027 | Paris Fashion Week",by:"FF Channel",cat:"Fashion",url:'https://www.youtube.com/watch?v=-7jH8byadn0'},
+ {title:"Capcom & National Bunraku Theatre - Kunitsu-Gami: Path of the Goddess Special Bunraku Performance",by:"Capcom USA",cat:"Gaming",url:'https://www.youtube.com/watch?v=124HrR-M0iQ'},
+ {title:"ELDEN RING - Official Gameplay Reveal",by:"BANDAI NAMCO Europe",cat:"Gaming",url:'https://www.youtube.com/watch?v=E3Huy2cdih0'},
+ {title:"The Legend of Zelda: Breath of the Wild - Nintendo Switch Presentation 2017 Trailer",by:"Nintendo of America",cat:"Gaming",url:'https://www.youtube.com/watch?v=zw47_q9wbBE'},
+ {title:"The Legend of Zelda: Tears of the Kingdom – Official Trailer #3",by:"Nintendo of America",cat:"Gaming",url:'https://www.youtube.com/watch?v=uHGShqcAHlQ'},
+ {title:"Cyberpunk 2077 — Official E3 2018 Trailer",by:"Cyberpunk 2077",cat:"Gaming",url:'https://www.youtube.com/watch?v=8X2kIfS6fb8'},
+ {title:"Rick Astley - Never Gonna Give You Up (Official Video) (4K Remaster)",by:"Rick Astley",cat:"Music",url:'https://www.youtube.com/watch?v=dQw4w9WgXcQ'},
+ {title:"PSY - GANGNAM STYLE(강남스타일) M/V",by:"officialpsy",cat:"Music",url:'https://www.youtube.com/watch?v=9bZkp7q19f0'},
+ {title:"米津玄師 Kenshi Yonezu - Lemon",by:"Kenshi Yonezu 米津玄師",cat:"Music",url:'https://www.youtube.com/watch?v=SX_ViT4Ra7k'},
+ {title:"米津玄師 Kenshi Yonezu - KICKBACK",by:"Kenshi Yonezu 米津玄師",cat:"Music",url:'https://www.youtube.com/watch?v=M2cckDmNLMI'},
+ {title:"YOASOBI「夜に駆ける」 Official Music Video",by:"YOASOBI",cat:"Music",url:'https://www.youtube.com/watch?v=x8VYWazR5mE'},
+ {title:"a-ha - Take On Me (Official Video) [4K]",by:"a-ha",cat:"Music",url:'https://www.youtube.com/watch?v=djV11Xbc914'},
+ {title:"The Weeknd - Blinding Lights (Official Video)",by:"TheWeekndVEVO",cat:"Music",url:'https://www.youtube.com/watch?v=4NRXx6U8ABQ'},
+ {title:"BTS (방탄소년단) 'Dynamite' Official MV",by:"HYBE LABELS",cat:"Music",url:'https://www.youtube.com/watch?v=gdZLi9oWNZg'},
+ {title:"Queen – Bohemian Rhapsody (Official Video Remastered)",by:"Queen Official",cat:"Music",url:'https://www.youtube.com/watch?v=fJ9rUzIMcZQ'},
+ {title:"Marvel Studios' Avengers: Endgame - Official Trailer",by:"Marvel Entertainment",cat:"Entertainment",url:'https://www.youtube.com/watch?v=TcMBFSGVi1c'},
+ {title:"Glitterbomb 3.0 vs. Porch Pirates",by:"Mark Rober",cat:"Entertainment",url:'https://www.youtube.com/watch?v=h4T_LlK1VE4'},
+ {title:"Big Buck Bunny 60fps 4K - Official Blender Foundation Short Film",by:"Blender",cat:"Entertainment",url:'https://www.youtube.com/watch?v=aqz-KE-bpKQ'},
+ {title:"Spring - Blender Open Movie",by:"Blender Studio",cat:"Entertainment",url:'https://www.youtube.com/watch?v=WhWc3b3KhnY'},
+ {title:"Me at the zoo",by:"jawed",cat:"Nature",url:'https://www.youtube.com/watch?v=jNQXAC9IVRw'}
 ];
 const DOCS={
 summary:{name:'Case summary.txt',text:`COGITO ERGO SUM
