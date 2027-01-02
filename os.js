@@ -582,7 +582,7 @@ const shellOn=v=>[desk,$('#bar')].forEach(x=>x.inert=!v);
 function logoff(){closeStart();[...wins.values()].forEach(w=>w.close(true));sess.set(0);$('#msg').textContent='';$('#login').hidden=false;shellOn(false);$('#user').focus()}
 $('#user').value=user;shellOn(false);if(sess.get()&&user){$('#login').hidden=true;shellOn(true)}
 $('#lf').onsubmit=async e=>{e.preventDefault();const n=codeOf($('#user').value.trim());if(!$('#user').value.trim())return;if(n===MAIL_TO){$('#msg').textContent=MAIL_TO+' is logged on at another workstation. Enter your own username.';return}const btn=$('#lf .btn');btn.disabled=true;user=n;store.set('user',n);$('#msg').textContent='Loading...';await wait(500);
- $('#msg').textContent=n.toLowerCase()==='x-98'?'Session restored: X-98':'Welcome Agent. You are '+n+'.';await wait(1400);$('#login').hidden=true;$('#boot').hidden=false;
+ if(n.toLowerCase()==='x-98'){$('#msg').textContent='Session restored: X-98';await wait(1400)}$('#login').hidden=true;$('#boot').hidden=false;
  const st=['Loading...','Initializing Desktop...','Connecting Radio Network...','Loading Applications...','Synchronizing Time...','Opening Workspace...'];
  for(let i=0;i<=24;i++){$('#fill').style.width=i/24*100+'%';$('#step').textContent=st[Math.min(5,i/4|0)];await wait(95)}
  $('#boot').hidden=true;btn.disabled=false;sess.set(1);shellOn(true)};
